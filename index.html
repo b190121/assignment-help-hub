@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment Help Hub | India</title>
+<meta name="description" content="Academic guidance, assignment support, proofreading and tutoring for Indian college students.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fc;
+  color: #17243b;
+  line-height: 1.6;
+}
+header {
+  background: #101e40;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header h2 { color: #5dd5ff; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+.hero {
+  background: linear-gradient(135deg,#10234d,#087eaf);
+  color: white;
+  text-align: center;
+  padding: 85px 7%;
+}
+.hero h1 {
+  font-size: clamp(32px,5vw,52px);
+  line-height: 1.2;
+}
+.hero p {
+  margin: 20px auto;
+  max-width: 650px;
+}
+.btn {
+  display: inline-block;
+  background: #10b981;
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+section { padding: 55px 7%; }
+.heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px #0000000d;
+}
+.card h3 {
+  color: #087eaf;
+  margin-bottom: 10px;
+}
+.form-wrap {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #0000000d;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin: 14px 0 6px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dce8;
+  border-radius: 7px;
+  font-size: 15px;
+}
+textarea { min-height: 110px; }
+footer {
+  background: #101e40;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+@media(max-width:600px) {
+  header { gap: 12px; }
+  nav a { margin-left: 0; margin-right: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Assignment Help Hub</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#request">Submit Request</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <h1>Your Academic Support Starts Here</h1>
+  <p>Get academic guidance, proofreading, research support and tutoring for your college assignments.</p>
+  <a class="btn" href="#request">Get Started</a>
+</div>
+
+<section id="services">
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>Academic support for students across India</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>📚 Assignment Guidance</h3>
+      <p>Get structured guidance to understand and complete your assignments.</p>
+    </div>
+    <div class="card">
+      <h3>✍️ Proofreading</h3>
+      <p>Improve grammar, clarity, formatting and presentation.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 Research Support</h3>
+      <p>Research guidance, reliable sources and referencing support.</p>
+    </div>
+    <div class="card">
+      <h3>🎓 Online Tutoring</h3>
+      <p>Understand difficult subjects with one-to-one learning support.</p>
+    </div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="heading">
+    <h2>Submit Your Request</h2>
+    <p>Tell us about the academic support you need.</p>
+  </div>
+
+  <div class="form-wrap">
+    <form id="requestForm">
+
+      <label>Full Name</label>
+      <input name="name" required placeholder="Enter your name">
+
+      <label>Email Address</label>
+      <input name="email" type="email" required placeholder="Enter email">
+
+      <label>College / University</label>
+      <input name="college" required placeholder="College name">
+
+      <label>Subject</label>
+      <input name="subject" required placeholder="Subject name">
+
+      <label>Service Required</label>
+      <select name="service" required>
+        <option value="">Select service</option>
+        <option>Assignment Guidance</option>
+        <option>Proofreading</option>
+        <option>Research Support</option>
+        <option>Online Tutoring</option>
+      </select>
+
+      <label>Deadline</label>
+      <input name="deadline" type="date" required>
+
+      <label>Assignment Details</label>
+      <textarea name="details" required placeholder="Describe your requirements"></textarea>
+
+      <button class="btn" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Assignment Help Hub</p>
+  <p>Academic Guidance | Proofreading | Tutoring</p>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+document.getElementById("requestForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = new FormData(this);
+  const message = [
+    "New Assignment Help Hub Request",
+    ...Array.from(data.entries()).map(([key,value]) => key + ": " + value)
+  ].join("\n");
+
+  window.open(
+    "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
